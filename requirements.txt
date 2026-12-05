@@ -1,0 +1,8 @@
+# Developed and run on Google Colab (T4 GPU). Versions are not pinned.
+tensorflow
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
+opencv-python-headless
