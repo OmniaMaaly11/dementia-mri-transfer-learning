@@ -17,10 +17,56 @@ Evaluated on the dataset's held-out **test set (640 images)**.
 
 VGG19 gave the most balanced per-class results. ResNet50 matched its accuracy but with lower recall on the rare Moderate class. EfficientNetB3 was clearly weaker, mainly on the Very Mild class (recall 0.40), and its training curves had not flattened by the last epoch.
 
-The VGG19 and ResNet50 notebooks include their saved outputs (confusion matrices, classification reports, curves). The saved outputs of the EfficientNetB3 notebook were cleared, so the results of the original run are kept as screenshots in [`results/`](results/):
+The VGG19 and ResNet50 notebooks include their saved outputs. The saved outputs of the EfficientNetB3 notebook were cleared, so the results of the original run are kept as images in [`results/`](results/). All of them are shown in the gallery below.
 
-![EfficientNetB3 classification report](results/efficientnetb3_classification_report.png)
-![EfficientNetB3 training curves](results/efficientnetb3_train_val_curves.png)
+## Results gallery
+
+Classification reports and confusion matrices are on the test set (640 images). Curves show training vs. validation.
+
+### VGG19
+
+Fine-tuning stopped early at epoch 23. Most errors are between neighboring stages (Mild, Very Mild, Non-Demented).
+
+<table>
+<tr>
+<td align="center"><b>Classification report (test)</b><br><img src="results/vgg19_classification_report.png" width="400"></td>
+<td align="center"><b>Confusion matrix (test)</b><br><img src="results/vgg19_confusion_matrix.png" width="400"></td>
+</tr>
+<tr>
+<td align="center"><b>Accuracy curve</b><br><img src="results/vgg19_accuracy_curve.png" width="400"></td>
+<td align="center"><b>Loss curve</b><br><img src="results/vgg19_loss_curve.png" width="400"></td>
+</tr>
+</table>
+
+### ResNet50
+
+Smooth convergence over the full 50 epochs, with a small train-validation gap at the end.
+
+<table>
+<tr>
+<td align="center"><b>Classification report (test)</b><br><img src="results/resnet50_classification_report.png" width="400"></td>
+<td align="center"><b>Confusion matrix (test)</b><br><img src="results/resnet50_confusion_matrix.png" width="400"></td>
+</tr>
+<tr>
+<td align="center"><b>Accuracy curve</b><br><img src="results/resnet50_accuracy_curve.png" width="400"></td>
+<td align="center"><b>Loss curve</b><br><img src="results/resnet50_loss_curve.png" width="400"></td>
+</tr>
+</table>
+
+### EfficientNetB3
+
+Slower convergence and higher final loss; many Very Mild samples were classified as Non-Demented.
+
+<table>
+<tr>
+<td align="center"><b>Classification report (test)</b><br><img src="results/efficientnetb3_classification_report.png" width="400"></td>
+<td align="center"><b>Confusion matrix (test)</b><br><img src="results/efficientnetb3_confusion_matrix.png" width="400"></td>
+</tr>
+<tr>
+<td align="center"><b>Accuracy curve</b><br><img src="results/efficientnetb3_accuracy_curve.png" width="400"></td>
+<td align="center"><b>Loss curve</b><br><img src="results/efficientnetb3_loss_curve.png" width="400"></td>
+</tr>
+</table>
 
 ## Dataset
 
@@ -54,7 +100,7 @@ The dataset is **not included** in this repository. Download it from the link ab
 │   ├── vgg19.ipynb
 │   ├── resnet50.ipynb
 │   └── efficientnetb3.ipynb
-├── results/                      (EfficientNetB3 screenshots from the original run)
+├── results/                      (reports, confusion matrices and curves for each model)
 ├── requirements.txt
 └── README.md
 ```
